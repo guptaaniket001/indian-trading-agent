@@ -1,0 +1,20 @@
+# --- Broker / market connectivity ---
+smartapi-python>=1.4.0      # Angel One SmartAPI SDK
+growwapi>=0.1.0            # Groww trading API SDK
+pyotp>=2.8.0               # TOTP generation for Angel / Groww login
+logzero>=1.7.0             # required by smartapi-python
+websocket-client>=1.6.0    # required by smartapi-python
+
+# --- Data / analysis ---
+# pandas pinned <3.0.0 for growwapi compatibility (it requires pandas<3.0.0).
+pandas>=2.2.3,<3.0.0
+numpy>=1.26,<3
+yfinance>=0.2.40           # delayed-data fallback + backtesting source
+
+# --- Config / utils ---
+PyYAML>=6.0
+python-dotenv>=1.0.0
+requests>=2.31.0
+
+# --- Tests (optional) ---
+pytest>=7.4.0

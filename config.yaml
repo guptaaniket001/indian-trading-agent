@@ -1,0 +1,52 @@
+# =========================================================
+#  Trading agent configuration
+# =========================================================
+
+# Which broker to trade through: groww or angel
+broker: angel
+
+# paper = simulate everything, NO real orders (start here!)
+# live  = connect to the broker; real orders only if LIVE_TRADING_CONFIRMED=YES in .env
+mode: paper
+
+# Total money this bot is allowed to manage (in rupees).
+capital: 10000
+
+market:
+  exchange: NSE
+  timezone: Asia/Kolkata
+
+# Liquid, intraday-friendly NSE stocks. Keep prices low-ish so a
+# small capital can actually buy a few shares. Edit freely.
+# NOTE: use the exact current NSE symbol. e.g. after its 2025 demerger,
+# "TATAMOTORS" no longer trades; it is now TMPV (passenger) / TMCV (commercial).
+watchlist:
+  - SBIN
+  - ITC
+  - TMPV
+  - WIPRO
+  - ONGC
+
+strategy:
+  name: ema_rsi
+  candle_interval: FIVE_MINUTE   # ONE_MINUTE / FIVE_MINUTE / FIFTEEN_MINUTE ...
+  ema_fast: 9
+  ema_slow: 21
+  rsi_period: 14
+  rsi_buy_min: 50                # only buy when momentum (RSI) is >= this
+  atr_period: 14
+  atr_stop_mult: 1.5            # stop-loss distance = 1.5 x ATR
+  atr_target_mult: 3.0          # target distance = 3.0 x ATR (2:1 reward:risk)
+
+risk:
+  risk_per_trade_pct: 1.0        # risk at most 1% of capital per trade (~Rs 100)
+  max_daily_loss_pct: 3.0        # stop trading for the day after a 3% loss (~Rs 300)
+  max_trades_per_day: 3          # hard cap on number of trades per day
+  max_deploy_pct: 100.0          # max % of capital in one position (100 = no leverage)
+  product: INTRADAY              # INTRADAY (MIS) or DELIVERY (CNC)
+
+schedule:
+  trade_start: "09:20"           # don't trade the first volatile minutes
+  trade_end:   "14:55"           # stop opening new trades
+  square_off:  "15:10"           # force-close everything before market close
+  poll_seconds: 60               # how often to check the market

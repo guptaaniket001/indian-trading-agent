@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Secrets & local env  (NEVER commit your real credentials)
+.env
+
+# Logs & cached data
+logs/
+data/cache/
+*.log
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
